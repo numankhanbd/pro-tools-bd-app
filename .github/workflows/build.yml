@@ -1,0 +1,72 @@
+name: Build Android App
+
+on:
+  workflow_dispatch:   # GitHub এর Actions ট্যাব থেকে "Run workflow" চাপলে অ্যাপ তৈরি হবে
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+
+      - name: Signing key
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+        run: |
+          if [ -n "$SIGNING_KEY" ]; then
+            echo "$SIGNING_KEY" | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+            echo "✅ সাইনিং কী পাওয়া গেছে"
+          else
+            echo "::warning::SIGNING_KEY সিক্রেট নেই — টেস্ট (debug) কী দিয়ে সাইন হবে, Play Store এ দেওয়া যাবে না"
+          fi
+          if [ -f app/google-services.json ]; then echo "✅ Firebase ফাইল আছে — push notification চালু"; else echo "::warning::app/google-services.json নেই — push notification বন্ধ থাকবে"; fi
+
+      - name: Build APK + AAB
+        env:
+          KEY_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: gradle assembleRelease bundleRelease --no-daemon --stacktrace
+
+      - name: Rename files
+        run: |
+          mkdir -p out
+          cp app/build/outputs/apk/release/app-release.apk out/ProToolsBD.apk
+          cp app/build/outputs/bundle/release/app-release.aab out/ProToolsBD.aab
+          ls -la out
+
+      - name: Upload (Actions artifact)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ProToolsBD-v1.0.${{ github.run_number }}
+          path: out/*
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Pro Tools BD v1.0.${{ github.run_number }}
+          body: |
+            📲 Android অ্যাপ — ভার্সন 1.0.${{ github.run_number }}
+            • ProToolsBD.apk — সরাসরি ফোনে ইনস্টলের জন্য
+            • ProToolsBD.aab — Google Play Store এ আপলোডের জন্য
+          files: |
+            out/ProToolsBD.apk
+            out/ProToolsBD.aab
+          make_latest: true
