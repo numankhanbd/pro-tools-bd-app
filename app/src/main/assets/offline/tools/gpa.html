@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🎓 GPA ক্যালকুলেটর — Pro Tools BD</title>
+<link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../style.css"><link rel="icon" href="../img/icon.png">
+<style>body{background:#e4ecf2}.wrap{max-width:1300px;margin:0 auto;padding:14px}.back{display:inline-block;margin:4px 0 12px;font-weight:700;color:#087a54;text-decoration:none;background:#fff;border:1.5px solid #a7f3d0;border-radius:10px;padding:6px 14px}#pe .pe-bar{top:6px}#pcg .pcg-main{top:10px}</style>
+</head><body><div class="wrap"><a class="back" href="../index.html">← সব টুলস</a>
+<article class="post-card"><h1 class="post-title">🎓 GPA ক্যালকুলেটর</h1><div class="post-body">
+<p>SSC/HSC এর বিষয়ভিত্তিক নম্বর দিয়ে GPA বের করুন।</p>
+<div class="two">
+  <div class="form">
+    <label class="fld full"><span>প্রতি লাইনে একটি বিষয়ের নম্বর লিখুন</span>
+      <textarea id="gpaIn" rows="8">85
+72
+64
+90
+55</textarea></label>
+    <div class="btns"><button class="btn" id="gpaBtn" type="button">🎓 GPA বের করুন</button></div>
+  </div>
+  <div class="res" id="gpaOut"><p class="muted">ফলাফল এখানে দেখাবে</p></div>
+</div>
+<div class="note">যেকোনো একটি বিষয়ে ফেল (৩৩ এর কম) করলে GPA ০ হবে।</div>
+<script>
+(function () {
+  function point(m) {
+    if (m >= 80) return [5, 'A+']; if (m >= 70) return [4, 'A'];
+    if (m >= 60) return [3.5, 'A-']; if (m >= 50) return [3, 'B'];
+    if (m >= 40) return [2, 'C']; if (m >= 33) return [1, 'D']; return [0, 'F'];
+  }
+  document.getElementById('gpaBtn').onclick = function () {
+    var marks = document.getElementById('gpaIn').value.split('\n').map(function (x) { return parseFloat(x); }).filter(function (x) { return !isNaN(x); });
+    if (!marks.length) return;
+    var sum = 0, fail = false, rows = '';
+    marks.forEach(function (m, i) { var p = point(m); sum += p[0]; if (!p[0]) fail = true; rows += '<tr><td>বিষয় ' + (i + 1) + ' (' + m + ')</td><th>' + p[1] + ' — ' + p[0] + '</th></tr>'; });
+    var gpa = fail ? 0 : sum / marks.length;
+    document.getElementById('gpaOut').innerHTML = '<div class="big">GPA: ' + gpa.toFixed(2) + '</div><table class="rt">' + rows + '</table>';
+  };
+})();
+</script>
+</div></article></div></body></html>

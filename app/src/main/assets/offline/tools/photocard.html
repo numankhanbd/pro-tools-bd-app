@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>📸 News ফটো কার্ড জেনারেটর — Pro Tools BD</title>
+<link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../style.css"><link rel="icon" href="../img/icon.png">
+<style>body{background:#e4ecf2}.wrap{max-width:1300px;margin:0 auto;padding:14px}.back{display:inline-block;margin:4px 0 12px;font-weight:700;color:#087a54;text-decoration:none;background:#fff;border:1.5px solid #a7f3d0;border-radius:10px;padding:6px 14px}#pe .pe-bar{top:6px}#pcg .pcg-main{top:10px}</style>
+</head><body><div class="wrap"><a class="back" href="../index.html">← সব টুলস</a>
+<article class="post-card"><h1 class="post-title">📸 News ফটো কার্ড জেনারেটর</h1><div class="post-body">
+<p>নিউজ ফটো কার্ড তৈরি করুন — ১৫টি টেমপ্লেট, নিজের লোগো, বিজ্ঞাপন ব্যানার, বাংলা ফন্ট ও রং বদলে 1080×1080 HD ছবি ডাউনলোড।</p>
+
+<div id="pcg" data-theme="light">
+  <aside class="pcg-side">
+    <div class="pcg-head">
+      <div><b>ফটো কার্ড জেনারেটর</b><small>টেমপ্লেট বেছে লেখা ও ছবি বসান</small></div>
+      <button class="pcg-ib" id="pcg-theme" title="লাইট / ডার্ক" type="button">🌙</button>
+    </div>
+
+    <section class="pcg-sec">
+      <h4>🧩 টেমপ্লেট</h4>
+      <div class="pcg-row">
+        <button class="pcg-ib" id="pcg-prev" type="button">◀</button>
+        <select id="pcg-tpl"></select>
+        <button class="pcg-ib" id="pcg-next" type="button">▶</button>
+      </div>
+    </section>
+
+    <section class="pcg-sec">
+      <h4>✍️ লেখা <button class="pcg-mini" id="pcg-today" type="button">📅 আজকের তারিখ</button></h4>
+      <div id="pcg-fields"></div>
+    </section>
+
+    <section class="pcg-sec">
+      <h4>🖼️ ছবি</h4>
+      <label class="pcg-lbl">মূল ছবি</label>
+      <div class="pcg-up"><label class="pcg-file">📁 আপলোড<input accept="image/*" data-img="image" type="file"/></label><span>অথবা</span><input data-url="image" placeholder="ছবির লিংক (URL)" type="url"/></div>
+      <div class="pcg-rng"><span>স্কেল</span><input id="pcg-scale" max="3" min="0.3" step="0.01" type="range"/><output></output></div>
+      <div class="pcg-rng"><span>Pos X</span><input id="pcg-x" max="600" min="-600" step="1" type="range"/><output></output></div>
+      <div class="pcg-rng"><span>Pos Y</span><input id="pcg-y" max="600" min="-600" step="1" type="range"/><output></output></div>
+      <div class="pcg-seg" id="pcg-fit">
+        <button data-fit="cover" type="button">Cover</button><button data-fit="contain" type="button">Contain</button><button data-fit="fill" type="button">Fill</button>
+        <button class="pcg-mini" id="pcg-repos" type="button">↺ পজিশন</button>
+      </div>
+
+      <label class="pcg-lbl">লোগো</label>
+      <div class="pcg-up"><label class="pcg-file">📁 আপলোড<input accept="image/*" data-img="logo" type="file"/></label><span>অথবা</span><input data-url="logo" placeholder="লোগোর লিংক" type="url"/><button class="pcg-ib" data-clear="logo" title="মুছুন" type="button">✕</button></div>
+
+      <label class="pcg-lbl">বিজ্ঞাপন ছবি (নিচে)</label>
+      <div class="pcg-up"><label class="pcg-file">📁 আপলোড<input accept="image/*" data-img="ad" type="file"/></label><span>অথবা</span><input data-url="ad" placeholder="ব্যানারের লিংক" type="url"/><button class="pcg-ib" data-clear="ad" title="মুছুন" type="button">✕</button></div>
+    </section>
+
+    <section class="pcg-sec">
+      <h4>🎨 স্টাইল</h4>
+      <label class="pcg-lbl">ফন্ট</label>
+      <input id="pcg-fsearch" placeholder="🔍 ফন্ট খুঁজুন..." type="search"/>
+      <select id="pcg-font" size="6"></select>
+      <button class="pcg-mini" id="pcg-local" type="button" style="display:none">💻 কম্পিউটারের ফন্ট লোড করুন</button>
+      <div class="pcg-colors">
+        <label>অ্যাকসেন্ট<input data-col="accent" type="color"/></label>
+        <label>ব্যাকগ্রাউন্ড<input data-col="bg" type="color"/></label>
+        <label>লেখার রং<input data-col="text" type="color"/></label>
+      </div>
+      <div class="pcg-rng"><span>শিরোনাম সাইজ</span><input id="pcg-hs" max="1.5" min="0.6" step="0.01" type="range"/><output></output></div>
+    </section>
+
+    <div class="pcg-actions">
+      <button class="pcg-btn alt" id="pcg-reset" type="button">↺ রিসেট</button>
+      <select id="pcg-q" title="কোয়ালিটি"><option value="1">1080px PNG</option><option value="2">2160px HD PNG</option><option value="j">1080px JPG (ছোট)</option></select>
+      <button class="pcg-btn" id="pcg-dl" type="button">⬇️ ডাউনলোড</button>
+    </div>
+  </aside>
+
+  <div class="pcg-main">
+    <div class="pcg-stage" id="pcg-stage"><div class="pcg-scale" id="pcg-scalebox"><div class="pcx-card" id="pcg-card"></div></div></div>
+    <p class="pcg-tip">💡 কার্ডের লেখায় ক্লিক করে সরাসরি এডিট করুন • ছবিতে মাউস টেনে সরান, মাউস হুইলে জুম • Ctrl+V দিয়ে ছবি পেস্ট বা ড্র্যাগ করে ছেড়ে দিন</p>
+  </div>
+</div>
+
+<style>
+/* ---------- tool UI ---------- */
+#pcg{--pa:#0b9b6a;--pbg:#ffffff;--pfg:#0f172a;--pmut:#64748b;--pln:#e2e8f0;--pin:#f8fafc;display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;font-family:'Hind Siliguri',sans-serif;color:var(--pfg);align-items:start}
+#pcg[data-theme=dark]{--pbg:#111827;--pfg:#e5e7eb;--pmut:#9ca3af;--pln:#374151;--pin:#1f2937}
+#pcg *{box-sizing:border-box}
+#pcg .pcg-side{background:var(--pbg);border:1px solid var(--pln);border-radius:16px;padding:14px;max-height:90vh;overflow:auto}
+#pcg .pcg-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#pcg .pcg-head b{display:block;font-size:17px}#pcg .pcg-head small{color:var(--pmut);font-size:12.5px}
+#pcg .pcg-sec{border-top:1px solid var(--pln);padding:10px 0}
+#pcg h4{margin:0 0 8px;font-size:14.5px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+#pcg .pcg-row,#pcg .pcg-up{display:flex;gap:6px;align-items:center}
+#pcg .pcg-up{margin-bottom:8px;flex-wrap:wrap}#pcg .pcg-up span{font-size:12px;color:var(--pmut)}
+#pcg .pcg-up input[type=url]{flex:1;min-width:120px}
+#pcg select,#pcg input[type=url],#pcg input[type=search],#pcg textarea,#pcg .pcg-fld input{width:100%;border:1.5px solid var(--pln);background:var(--pin);color:var(--pfg);border-radius:9px;padding:7px 9px;font:inherit;font-size:14px;outline:0}
+#pcg textarea{resize:vertical;min-height:44px}
+#pcg select:focus,#pcg input:focus,#pcg textarea:focus{border-color:var(--pa)}
+#pcg .pcg-fld{display:block;margin-bottom:8px}#pcg .pcg-fld span,#pcg .pcg-lbl{display:block;font-size:12.5px;font-weight:600;color:var(--pmut);margin:4px 0 3px}
+#pcg .pcg-ib{border:1.5px solid var(--pln);background:var(--pin);color:var(--pfg);border-radius:9px;min-width:34px;height:34px;cursor:pointer;font-size:14px;flex:none}
+#pcg .pcg-mini{border:1px solid var(--pln);background:var(--pin);color:var(--pfg);border-radius:8px;padding:2px 8px;font:inherit;font-size:12px;cursor:pointer;font-weight:500}
+#pcg .pcg-file{background:var(--pa);color:#fff;border-radius:9px;padding:6px 10px;font-size:13px;font-weight:600;cursor:pointer;flex:none}
+#pcg .pcg-file input{display:none}
+#pcg .pcg-rng{display:grid;grid-template-columns:90px 1fr 46px;align-items:center;gap:6px;font-size:13px;margin:4px 0}
+#pcg .pcg-rng input{accent-color:var(--pa);width:100%}#pcg .pcg-rng output{text-align:right;font-weight:700;color:var(--pa);font-size:12px}
+#pcg .pcg-seg{display:flex;gap:4px;margin:6px 0 10px;flex-wrap:wrap;align-items:center}
+#pcg .pcg-seg button[data-fit]{flex:1;border:1.5px solid var(--pln);background:var(--pin);color:var(--pfg);border-radius:8px;padding:5px;cursor:pointer;font:inherit;font-size:13px}
+#pcg .pcg-seg button.on{background:var(--pa);border-color:var(--pa);color:#fff}
+#pcg #pcg-font{margin-top:6px;height:auto}
+#pcg .pcg-colors{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 4px}
+#pcg .pcg-colors label{font-size:12px;color:var(--pmut);font-weight:600;display:flex;flex-direction:column;gap:3px}
+#pcg .pcg-colors input{width:100%;height:36px;border:1.5px solid var(--pln);border-radius:8px;padding:2px;background:var(--pin)}
+#pcg .pcg-actions{display:flex;gap:6px;border-top:1px solid var(--pln);padding-top:12px;position:sticky;bottom:-14px;background:var(--pbg);padding-bottom:6px}
+#pcg .pcg-actions select{flex:1;min-width:0}
+#pcg .pcg-btn{background:linear-gradient(135deg,#0b9b6a,#12b886);color:#fff;border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+#pcg .pcg-btn.alt{background:var(--pin);color:var(--pfg);border:1.5px solid var(--pln)}
+#pcg .pcg-main{position:sticky;top:80px}
+#pcg .pcg-stage{background:repeating-conic-gradient(#e5e7eb 0 25%,#f8fafc 0 50%) 0 0/24px 24px;border-radius:16px;padding:16px;overflow:hidden}
+#pcg[data-theme=dark] .pcg-stage{background:#0b1220}
+#pcg .pcg-scale{transform-origin:0 0;width:1080px;height:1080px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+#pcg .pcg-tip{font-size:12.5px;color:var(--pmut);margin:8px 2px}
+#pcg.drag .pcg-stage{outline:3px dashed var(--pa)}
+@media (max-width:860px){#pcg{grid-template-columns:1fr}#pcg .pcg-main{position:static;order:-1}#pcg .pcg-side{max-height:none}}
+
+/* ---------- card base (scoped by .pcx-card so export clones keep styles) ---------- */
+.pcx-card{width:1080px;height:1080px;display:flex;flex-direction:column;overflow:hidden;position:relative;background:var(--b);color:var(--t);font-family:var(--f),'Hind Siliguri',sans-serif;line-height:1.3;box-sizing:border-box;text-align:left}
+.pcx-card *{box-sizing:border-box}
+.pcx-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.pcx-ad{height:120px;flex:none;background:#fff center/cover no-repeat;display:none}
+.pcx-card.has-ad .pcx-ad{display:block}
+.pcx-imgbox{position:relative;overflow:hidden;flex:1 1 auto;min-height:220px;background:#cbd5e1}
+.pcx-img{position:absolute;left:0;top:0;width:100%;height:100%;background-repeat:no-repeat;background-position:center;transform-origin:center;cursor:grab}
+.pcx-logo{background-position:center;background-size:contain;background-repeat:no-repeat;display:none;flex:none}
+.pcx-card.has-logo .pcx-logo{display:block}
+.pcx-card [contenteditable]{outline:none;cursor:text}
+.pcx-card [contenteditable]:hover{box-shadow:inset 0 0 0 2px rgba(59,130,246,.55)}
+.pcx-card [data-f]:empty{display:none}
+.pcx-card .h{font-size:calc(64px * var(--hs));font-weight:700;line-height:1.28}
+.pcx-card .s{font-size:30px;opacity:.85;line-height:1.4}
+.pcx-card .ico{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--a);color:#fff;font-size:20px;font-weight:700;margin-right:10px;flex:none}
+
+/* 1 classic */
+.t-classic .sub{position:absolute;left:0;right:0;bottom:0;padding:70px 50px 26px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.85));color:#fff;font-size:32px;text-align:center}
+.t-classic .bar{height:8px;background:var(--a);flex:none}
+.t-classic .h{padding:26px 50px 6px;text-align:center}
+.t-classic .ft{display:flex;align-items:center;justify-content:space-between;padding:6px 50px 22px;font-size:28px;font-weight:600;min-height:110px;flex:none}
+.t-classic .ft>[data-f]{flex:1}.t-classic .ft>[data-f]:last-child{text-align:right}
+.t-classic .pcx-logo{width:120px;height:120px;border-radius:50%;border:6px solid var(--a);background-color:#fff;margin:0 20px}
+
+/* 2 modern */
+.t-modern .pcx-logo{position:absolute;top:36px;left:36px;width:110px;height:110px;border-radius:24px;background-color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.t-modern .pn{padding:40px 56px 50px;flex:none}
+.t-modern .meta{color:var(--a);font-weight:700;font-size:26px;letter-spacing:1px;margin-bottom:12px;text-transform:uppercase}
+.t-modern .h{font-size:calc(70px * var(--hs));margin-bottom:14px}
+.t-modern .s{margin-bottom:26px}
+.t-modern .btn{display:inline-block;background:var(--a);color:#fff;border-radius:50px;padding:12px 34px;font-size:26px;font-weight:700}
+
+/* 3 breaking */
+.t-breaking .top{height:84px;background:var(--a);color:#fff;display:flex;align-items:center;padding:0 40px;gap:16px;flex:none}
+.t-breaking .top .tag{font-size:38px;font-weight:800;font-style:italic;letter-spacing:1px}
+.t-breaking .dot{width:20px;height:20px;border-radius:50%;background:#fff;animation:pcxblink 1s infinite}
+.t-breaking .top .dt{margin-left:auto;font-size:26px;font-weight:600}
+.t-breaking .pcx-logo{position:absolute;top:24px;right:24px;width:120px;height:120px;border-radius:16px;background-color:#fff}
+.t-breaking .tx{padding:30px 44px 26px;flex:none}
+.t-breaking .dv{width:110px;height:8px;background:var(--a);margin:16px 0}
+.t-breaking .tick{height:62px;background:var(--a);color:#fff;display:flex;align-items:center;padding:0 40px;font-size:26px;font-weight:600;flex:none;white-space:nowrap;overflow:hidden}
+.t-breaking .tick b{background:#fff;color:var(--a);padding:2px 14px;border-radius:6px;margin-right:18px}
+@keyframes pcxblink{50%{opacity:.2}}
+
+/* 4 quote */
+.t-quote .pcx-imgbox{position:absolute;left:0;top:0;width:100%;height:100%}
+.t-quote .ov{position:absolute;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,.6)}
+.t-quote .in{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 90px;color:var(--t)}
+.t-quote .qm{font-size:200px;line-height:.8;color:var(--a);font-family:Georgia,serif;height:110px}
+.t-quote .h{font-style:italic}
+.t-quote .ln{width:90px;height:6px;background:var(--a);margin:30px 0 16px}
+.t-quote .s{font-size:32px;font-weight:600}
+.t-quote .ft{position:relative;display:flex;align-items:center;justify-content:space-between;padding:24px 90px 40px;font-size:24px;text-transform:uppercase;letter-spacing:2px;flex:none;color:var(--t)}
+.t-quote .pcx-logo{width:90px;height:90px}
+
+/* 5 minimal */
+.t-minimal .pcx-body{padding:56px}
+.t-minimal .pcx-imgbox{border:8px solid var(--a);border-radius:10px}
+.t-minimal .c{text-align:center;padding-top:26px;flex:none}
+.t-minimal .lg{display:flex;align-items:center;justify-content:center;gap:16px;font-size:24px;color:var(--a);font-weight:600;margin-bottom:10px}
+.t-minimal .pcx-logo{width:56px;height:56px}
+.t-minimal .h{font-size:calc(56px * var(--hs))}
+.t-minimal .s{font-size:28px;margin-top:8px}
+.t-minimal .d{width:14px;height:14px;border-radius:50%;background:var(--a);margin:18px auto 0}
+
+/* 6 feature */
+.t-feature .c{text-align:center;padding:0 60px 24px;position:relative;flex:none}
+.t-feature .pcx-logo{width:140px;height:140px;border-radius:50%;background-color:#fff;border:6px solid var(--b);margin:-70px auto 10px;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.t-feature .kick{font-size:32px;font-weight:600;opacity:.8;margin:14px 0 6px}
+.t-feature .h{color:var(--a)}
+.t-feature .ft{display:flex;justify-content:space-between;background:var(--a);color:#fff;padding:18px 50px;font-size:24px;font-weight:600;flex:none}
+
+/* 7 topline */
+.t-topline .c{border-top:10px solid var(--a);padding:30px 56px 34px;flex:none;position:relative}
+.t-topline .dt{font-size:24px;color:var(--a);font-weight:700;margin-bottom:8px}
+.t-topline .h{font-size:calc(60px * var(--hs))}
+.t-topline .s{margin-top:10px;padding-right:200px}
+.t-topline .pcx-logo{position:absolute;right:56px;bottom:30px;width:170px;height:70px}
+
+/* 8 tagbox */
+.t-tagbox .tg{position:absolute;left:0;bottom:0;background:var(--a);color:#fff;font-size:30px;font-weight:800;padding:10px 34px;letter-spacing:2px}
+.t-tagbox .c{padding:30px 56px 0;flex:none}
+.t-tagbox .s{margin-top:10px}
+.t-tagbox .ft{display:flex;align-items:center;justify-content:space-between;padding:20px 56px 26px;font-size:24px;font-weight:600;opacity:.9;flex:none}
+.t-tagbox .pcx-logo{width:160px;height:56px}
+.t-tagbox .bb{height:10px;background:var(--a);flex:none}
+
+/* 9 pill */
+.t-pill .pcx-logo{position:absolute;top:30px;left:30px;width:124px;height:124px;border-radius:50%;background-color:#fff;border:5px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.t-pill .c{padding:30px 56px 34px;flex:none}
+.t-pill .dt{display:inline-block;background:var(--a);color:#fff;border-radius:40px;padding:6px 24px;font-size:24px;font-weight:600;margin-bottom:14px}
+.t-pill .h{font-size:calc(60px * var(--hs))}
+.t-pill .s{margin-top:10px}
+.t-pill .gb{height:12px;background:linear-gradient(90deg,var(--a),#f59e0b);flex:none}
+
+/* 10 framed */
+.t-framed .pcx-body{border:20px solid var(--a)}
+.t-framed .hd{display:flex;align-items:center;justify-content:space-between;padding:14px 26px;border-bottom:4px solid var(--a);font-size:26px;font-weight:600;flex:none;min-height:96px}
+.t-framed .pcx-logo{width:160px;height:70px}
+.t-framed .pcx-imgbox{margin:20px 26px 0;border:2px solid rgba(0,0,0,.15)}
+.t-framed .badge{position:absolute;top:18px;right:18px;background:#e11d48;color:#fff;padding:6px 22px;border-radius:8px;font-size:28px;font-weight:700;animation:pcxblink 1.4s infinite}
+.t-framed .c{padding:20px 30px 26px;flex:none}
+.t-framed .h{font-size:calc(56px * var(--hs))}
+.t-framed .s{font-size:28px;margin-top:6px}
+
+/* 11 centered */
+.t-centered .pcx-logo{height:130px;width:360px;margin:26px auto 16px}
+.t-centered .pcx-imgbox{margin:0 40px;border-radius:6px}
+.t-centered .c{text-align:center;padding:24px 56px 18px;flex:none}
+.t-centered .h{font-size:calc(66px * var(--hs))}
+.t-centered .s{margin-top:8px}
+.t-centered .rm{color:#dc2626;font-size:28px;font-weight:700;margin-top:10px}
+.t-centered .ft{display:flex;justify-content:space-between;background:var(--a);color:#fff;padding:18px 50px;font-size:24px;font-weight:600;border-bottom:8px solid #dc2626;flex:none}
+
+/* 12 notch */
+.t-notch .pcx-body{border:10px solid var(--a)}
+.t-notch .tg{position:absolute;left:0;bottom:0;display:flex;align-items:center}
+.t-notch .tg div{background:var(--a);color:#fff;font-size:30px;font-weight:700;padding:10px 24px 10px 34px}
+.t-notch .tg i{width:0;height:0;border-top:33px solid transparent;border-bottom:33px solid transparent;border-left:30px solid var(--a)}
+.t-notch .c{text-align:center;padding:26px 50px 16px;flex:none}
+.t-notch .h{font-size:calc(60px * var(--hs))}
+.t-notch .s{margin-top:8px}
+.t-notch .ft{display:flex;align-items:center;justify-content:space-between;padding:0 0 0 30px;height:110px;flex:none;gap:16px}
+.t-notch .pcx-logo{width:170px;height:80px}
+.t-notch .rmb{background:var(--a);color:#fff;font-size:26px;font-weight:700;padding:10px 26px;border-radius:8px}
+.t-notch .dtw{display:flex;align-items:center;height:70px}
+.t-notch .dtw i{width:0;height:0;border-top:35px solid transparent;border-bottom:35px solid transparent;border-right:30px solid var(--a)}
+.t-notch .dtw div{background:var(--a);color:#fff;font-size:26px;font-weight:600;height:70px;display:flex;align-items:center;padding:0 34px 0 14px}
+
+/* 13 social */
+.t-social .pcx-body{background:var(--a)}
+.t-social .pcx-imgbox{margin:30px 30px 0;border:10px solid rgba(255,255,255,.9)}
+.t-social .c{text-align:center;padding:24px 50px 10px;flex:none}
+.t-social .h{font-size:calc(56px * var(--hs))}
+.t-social .s{font-size:28px;margin-top:8px}
+.t-social .dt{text-align:right;font-size:24px;padding:0 40px 12px;opacity:.9;flex:none}
+.t-social .ft{height:80px;background:var(--b);display:flex;align-items:center;padding:0 30px;gap:24px;font-size:22px;flex:none}
+.t-social .pcx-logo{width:120px;height:56px;margin-right:auto}
+.t-social .ft span{display:flex;align-items:center}
+.t-social .ft .ico{width:34px;height:34px;font-size:17px;background:#fff;color:var(--a)}
+
+/* 14 split */
+.t-split .pcx-body{flex-direction:row}
+.t-split .lp{width:50%;background:var(--a);border-top-right-radius:80px;padding:90px 50px 50px;display:flex;flex-direction:column;color:#fff;position:relative;z-index:2}
+.t-split .qm{font-size:180px;line-height:.7;font-family:Georgia,serif;opacity:.9;height:90px}
+.t-split .q{font-size:calc(48px * var(--hs));font-weight:700;line-height:1.35;flex:1}
+.t-split .pcx-logo{width:200px;height:64px;margin:20px 0 14px;background-position:left center}
+.t-split .mt{font-size:22px;opacity:.9}
+.t-split .sq{position:absolute;top:34px;right:34px;display:flex;gap:10px}
+.t-split .sq i{width:26px;height:26px;border:3px solid rgba(255,255,255,.7);border-radius:4px}
+.t-split .rp{width:50%;position:relative;display:flex}
+.t-split .rp .pcx-imgbox{flex:1;min-height:0}
+.t-split .np{position:absolute;left:24px;right:24px;bottom:30px;background:rgba(255,255,255,.92);border-radius:16px;padding:18px 24px;color:#111}
+.t-split .np .au{font-size:40px;font-weight:700;color:var(--a);line-height:1.2}
+.t-split .np .ds{font-size:24px}
+
+/* 15 gradient */
+.t-gradient .pcx-imgbox{position:absolute;left:0;top:0;width:100%;height:100%}
+.t-gradient .tab{position:absolute;top:0;right:60px;background:var(--a);padding:16px 18px 22px;border-radius:0 0 26px 26px;z-index:2}
+.t-gradient .pcx-logo{width:130px;height:130px;border-radius:50%;background-color:#fff}
+.t-gradient .gr{position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(rgba(0,0,0,0),var(--a) 85%)}
+.t-gradient .c{position:relative;margin-top:auto;padding:0 50px 30px;display:flex;gap:22px;color:var(--t)}
+.t-gradient .yb{width:10px;background:#facc15;border-radius:6px;flex:none}
+.t-gradient .h{font-size:calc(52px * var(--hs));text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.t-gradient .ft{position:relative;height:96px;background:var(--a);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 50px;font-size:26px;font-weight:600;flex:none;border-top:2px solid rgba(255,255,255,.25)}
+</style>
+
+<script>
+(function () {
+  var H2C = '../lib/html2canvas.min.js';
+  var KEY = 'pcgState', $ = function (id) { return document.getElementById(id); };
+  var root = $('pcg'), card = $('pcg-card');
+  var BN = '০১২৩৪৫৬৭৮৯';
+  function bnDate(d) { var m = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর']; d = d || new Date(); return String(d.getDate()).replace(/\d/g, function (x) { return BN[x]; }) + ' ' + m[d.getMonth()] + ' ' + String(d.getFullYear()).replace(/\d/g, function (x) { return BN[x]; }); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var PH = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="720"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#94a3b8"/><stop offset="1" stop-color="#475569"/></linearGradient></defs><rect width="1080" height="720" fill="url(#g)"/><circle cx="540" cy="320" r="70" fill="none" stroke="#e2e8f0" stroke-width="12"/><rect x="430" y="250" width="220" height="150" rx="20" fill="none" stroke="#e2e8f0" stroke-width="12"/><text x="540" y="500" font-size="44" fill="#f1f5f9" text-anchor="middle" font-family="sans-serif">Upload your photo</text></svg>');
+
+  /* ---------- field labels & common defaults ---------- */
+  var LBL = { heading: 'শিরোনাম', subheading: 'উপ-শিরোনাম / সংক্ষেপ', date: 'তারিখ', domain: 'ওয়েবসাইট', tag: 'ট্যাগ / ক্যাটাগরি', readmore: 'বিস্তারিত লেখা', ticker: 'নিচের স্ক্রল লেখা', facebook: 'ফেসবুক পেজ', youtube: 'ইউটিউব চ্যানেল', content: 'উক্তি', author: 'নাম', designation: 'পদবি', kicker: 'উপরের ছোট লেখা', meta: 'উপরের ছোট লেখা', btn: 'বাটনের লেখা' };
+  var DEF = { heading: 'এখানে আপনার শিরোনাম লিখুন, সংবাদের মূল কথা এক নজরে', subheading: 'সংবাদের সংক্ষিপ্ত বিবরণ এখানে লিখুন। দুই-এক লাইনে বিস্তারিত।', date: bnDate(), domain: 'www.example.com', tag: 'ব্রেকিং নিউজ', readmore: 'বিস্তারিত কমেন্টে', ticker: 'সর্বশেষ খবর জানতে আমাদের পেজে চোখ রাখুন', facebook: 'yourpage', youtube: 'yourchannel', content: 'সাফল্যের কোনো শর্টকাট নেই, পরিশ্রমই একমাত্র পথ।', author: 'বক্তার নাম', designation: 'পদবি ও প্রতিষ্ঠান', kicker: 'বিশেষ প্রতিবেদন', meta: 'নিউজ আপডেট', btn: 'বিস্তারিত পড়ুন' };
+  var MULTI = { heading: 1, subheading: 1, content: 1, ticker: 1 };
+
+  /* ---------- templates ---------- */
+  var E = function (k, cls, tag) { tag = tag || 'div'; return '<' + tag + ' class="' + (cls || '') + '" contenteditable="true" data-f="' + k + '"></' + tag + '>'; };
+  var IMG = function (inner, cls) { return '<div class="pcx-imgbox ' + (cls || '') + '"><div class="pcx-img" data-main></div>' + (inner || '') + '</div>'; };
+  var LOGO = '<div class="pcx-logo"></div>';
+  var T = [
+    { id: 'classic', name: 'ক্লাসিক নিউজ', c: ['#d9232d', '#ffffff', '#111827'], f: ['heading', 'subheading', 'date', 'domain'],
+      html: function () { return IMG(E('subheading', 'sub')) + '<div class="bar"></div>' + E('heading', 'h') + '<div class="ft">' + E('date') + LOGO + E('domain') + '</div>'; } },
+    { id: 'modern', name: 'মডার্ন বোল্ড', c: ['#2563eb', '#ffffff', '#1f2937'], f: ['meta', 'heading', 'subheading', 'date', 'btn'],
+      html: function () { return IMG(LOGO) + '<div class="pn"><div class="meta">' + E('date', '', 'span') + ' • ' + E('meta', '', 'span') + '</div>' + E('heading', 'h') + E('subheading', 's') + E('btn', 'btn', 'span') + '</div>'; } },
+    { id: 'breaking', name: 'ব্রেকিং নিউজ', c: ['#dc2626', '#111111', '#ffffff'], f: ['tag', 'heading', 'subheading', 'date', 'ticker'],
+      html: function () { return '<div class="top"><span class="dot"></span>' + E('tag', 'tag', 'span') + E('date', 'dt', 'span') + '</div>' + IMG(LOGO) + '<div class="tx">' + E('heading', 'h') + '<div class="dv"></div>' + E('subheading', 's') + '</div><div class="tick"><b>LIVE</b>' + E('ticker', '', 'span') + '</div>'; } },
+    { id: 'quote', name: 'উক্তি কার্ড', c: ['#f59e0b', '#000000', '#ffffff'], f: ['heading', 'subheading', 'date'], d: { heading: 'স্বপ্ন সেটা নয় যা তুমি ঘুমিয়ে দেখো, স্বপ্ন সেটা যা তোমাকে ঘুমাতে দেয় না।', subheading: 'এ পি জে আবদুল কালাম' },
+      html: function () { return IMG('<div class="ov"></div>') + '<div class="in"><div class="qm">“</div>' + E('heading', 'h') + '<div class="ln"></div>' + E('subheading', 's') + '</div><div class="ft">' + LOGO + E('date') + '</div>'; } },
+    { id: 'minimal', name: 'মিনিমাল', c: ['#10b981', '#ffffff', '#111827'], f: ['heading', 'subheading', 'date'],
+      html: function () { return IMG() + '<div class="c"><div class="lg">' + LOGO + E('date', '', 'span') + '</div>' + E('heading', 'h') + E('subheading', 's') + '<div class="d"></div></div>'; } },
+    { id: 'feature', name: 'ফিচার কার্ড', c: ['#8b5cf6', '#ffffff', '#1f2937'], f: ['kicker', 'heading', 'date', 'domain'],
+      html: function () { return IMG() + '<div class="c">' + LOGO + E('kicker', 'kick') + E('heading', 'h') + '</div><div class="ft">' + E('date') + E('domain') + '</div>'; } },
+    { id: 'topline', name: 'টপ লাইন', c: ['#d9232d', '#ffffff', '#111827'], f: ['date', 'heading', 'subheading'],
+      html: function () { return IMG() + '<div class="c">' + E('date', 'dt') + E('heading', 'h') + E('subheading', 's') + LOGO + '</div>'; } },
+    { id: 'tagbox', name: 'ট্যাগ বক্স', c: ['#b80000', '#ffffff', '#111827'], f: ['tag', 'heading', 'subheading', 'date', 'domain'], d: { tag: 'NEWS' },
+      html: function () { return IMG(E('tag', 'tg')) + '<div class="c">' + E('heading', 'h') + E('subheading', 's') + '</div><div class="ft"><div>' + E('date', '', 'span') + ' | ' + E('domain', '', 'span') + '</div>' + LOGO + '</div><div class="bb"></div>'; } },
+    { id: 'pill', name: 'ডেট পিল', c: ['#00a651', '#ffffff', '#000000'], f: ['date', 'heading', 'subheading'],
+      html: function () { return IMG(LOGO) + '<div class="c">' + E('date', 'dt', 'span') + E('heading', 'h') + E('subheading', 's') + '</div><div class="gb"></div>'; } },
+    { id: 'framed', name: 'ফ্রেম ও ব্যাজ', c: ['#006a4e', '#ffffff', '#000000'], f: ['tag', 'date', 'heading', 'subheading'], d: { tag: 'বিনোদন' },
+      html: function () { return '<div class="hd">' + LOGO + E('date') + '</div>' + IMG(E('tag', 'badge')) + '<div class="c">' + E('heading', 'h') + E('subheading', 's') + '</div>'; } },
+    { id: 'centered', name: 'মাঝে লোগো', c: ['#009958', '#cddcd5', '#1f2937'], font: 'Noto Serif Bengali', f: ['heading', 'subheading', 'readmore', 'date', 'domain'],
+      html: function () { return LOGO + IMG() + '<div class="c">' + E('heading', 'h') + E('subheading', 's') + E('readmore', 'rm') + '</div><div class="ft">' + E('domain') + E('date') + '</div>'; } },
+    { id: 'notch', name: 'ডার্ক নচ', c: ['#bd0706', '#383838', '#ffffff'], font: 'Noto Serif Bengali', f: ['tag', 'heading', 'subheading', 'readmore', 'date'],
+      html: function () { return IMG('<div class="tg">' + E('tag') + '<i></i></div>') + '<div class="c">' + E('heading', 'h') + E('subheading', 's') + '</div><div class="ft">' + LOGO + E('readmore', 'rmb') + '<div class="dtw"><i></i>' + E('date') + '</div></div>'; } },
+    { id: 'social', name: 'সোশ্যাল ফুটার', c: ['#9b090d', '#810004', '#ffffff'], font: 'Noto Serif Bengali', f: ['heading', 'subheading', 'date', 'domain', 'facebook', 'youtube'],
+      html: function () { return IMG() + '<div class="c">' + E('heading', 'h') + E('subheading', 's') + '</div>' + E('date', 'dt') + '<div class="ft">' + LOGO + '<span><i class="ico">🌐</i>' + E('domain', '', 'span') + '</span><span><i class="ico">f</i>' + E('facebook', '', 'span') + '</span><span><i class="ico">▶</i>' + E('youtube', '', 'span') + '</span></div>'; } },
+    { id: 'split', name: 'স্প্লিট উক্তি', c: ['#d9232d', '#ffffff', '#ffffff'], f: ['content', 'author', 'designation', 'date', 'domain'],
+      html: function () { return '<div class="lp"><div class="sq"><i></i><i></i><i></i></div><div class="qm">“</div>' + E('content', 'q') + LOGO + '<div class="mt">' + E('date', '', 'span') + ' • ' + E('domain', '', 'span') + '</div></div><div class="rp">' + IMG() + '<div class="np">' + E('author', 'au') + E('designation', 'ds') + '</div></div>'; } },
+    { id: 'gradient', name: 'গ্রেডিয়েন্ট নিউজ', c: ['#d9232d', '#000000', '#ffffff'], f: ['heading', 'tag', 'date', 'domain'], d: { tag: 'জাতীয়' },
+      html: function () { return IMG() + '<div class="gr"></div><div class="tab">' + LOGO + '</div><div class="c"><div class="yb"></div>' + E('heading', 'h') + '</div><div class="ft"><div>' + E('tag', '', 'span') + ' | ' + E('date', '', 'span') + '</div><div><span class="ico" style="background:#fff;color:var(--a)">🌐</span>' + E('domain', '', 'span') + '</div></div>'; } }
+  ];
+  function tpl(id) { for (var i = 0; i < T.length; i++) if (T[i].id === id) return T[i]; return T[0]; }
+
+  /* ---------- state ---------- */
+  var BASE = { tpl: 'classic', v: {}, image: '', logo: '', ad: '', scale: 1, x: 0, y: 0, fit: 'cover', font: 'Hind Siliguri', accent: '#d9232d', bg: '#ffffff', text: '#111827', hs: 1 };
+  var S;
+  try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  S = Object.assign({}, BASE, S || {}); S.v = S.v || {};
+  if (!S.v.date) S.v.date = bnDate();
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); }
+    catch (e) { try { var s2 = Object.assign({}, S); ['image', 'logo', 'ad'].forEach(function (k) { if (/^data:/.test(s2[k] || '')) s2[k] = ''; }); localStorage.setItem(KEY, JSON.stringify(s2)); } catch (e2) {} }
+  }
+  function val(k) { var t = tpl(S.tpl); if (S.v[k] != null) return S.v[k]; return (t.d && t.d[k] != null) ? t.d[k] : DEF[k]; }
+
+  /* ---------- fonts ---------- */
+  var POP = ['Hind Siliguri', 'Noto Sans Bengali', 'Noto Serif Bengali', 'Baloo Da 2', 'Tiro Bangla', 'Anek Bangla', 'Galada', 'Atma', 'Mina', 'Roboto', 'Poppins', 'Montserrat', 'Oswald', 'Playfair Display', 'Lato', 'Open Sans', 'Bebas Neue', 'Merriweather'];
+  var SYS = ['Arial', 'Georgia', 'Times New Roman', 'Verdana', 'Tahoma', 'Trebuchet MS', 'Courier New', 'Impact'];
+  var GOOGLE = [], LOCAL = [], loadedFonts = {};
+  function ensureFont(name) {
+    if (!name || loadedFonts[name] || SYS.indexOf(name) > -1 || LOCAL.indexOf(name) > -1) return;
+    loadedFonts[name] = 1; var l = document.createElement('link'); l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?family=' + encodeURIComponent(name).replace(/%20/g, '+') + ':wght@400;500;600;700;800&display=swap'; document.head.appendChild(l);
+  }
+  function fillFonts() {
+    var q = ($('pcg-fsearch').value || '').toLowerCase(), sel = $('pcg-font');
+    var grp = function (label, list) { var l = list.filter(function (f) { return f.toLowerCase().indexOf(q) > -1; }); return l.length ? '<optgroup label="' + label + '">' + l.map(function (f) { return '<option' + (f === S.font ? ' selected' : '') + '>' + esc(f) + '</option>'; }).join('') + '</optgroup>' : ''; };
+    sel.innerHTML = grp('জনপ্রিয় / বাংলা', POP) + (LOCAL.length ? grp('কম্পিউটারের ফন্ট', LOCAL) : '') + grp('সিস্টেম ফন্ট', SYS) + grp('সব Google ফন্ট', GOOGLE.filter(function (f) { return POP.indexOf(f) < 0; }).slice(0, q ? 400 : 150));
+  }
+  fetch('https://api.fontsource.org/v1/fonts').then(function (r) { return r.json(); }).then(function (j) { GOOGLE = j.filter(function (f) { return f.type === 'google'; }).map(function (f) { return f.family; }); fillFonts(); }).catch(function () {});
+  if ('queryLocalFonts' in window) $('pcg-local').style.display = 'inline-block';
+  $('pcg-local').onclick = function () {
+    window.queryLocalFonts().then(function (fs) { var seen = {}; LOCAL = fs.map(function (f) { return f.family; }).filter(function (f) { return seen[f] ? 0 : (seen[f] = 1); }); fillFonts(); this && 0; $('pcg-local').textContent = '✅ ' + LOCAL.length + 'টি ফন্ট লোড হয়েছে'; }).catch(function () { $('pcg-local').textContent = '❌ অনুমতি দেওয়া হয়নি'; });
+  };
+  $('pcg-fsearch').oninput = fillFonts;
+  $('pcg-font').onchange = function () { S.font = this.value; ensureFont(S.font); apply(); save(); };
+
+  /* ---------- render ---------- */
+  function fieldsUI() {
+    var t = tpl(S.tpl);
+    $('pcg-fields').innerHTML = t.f.map(function (k) {
+      var v = esc(val(k));
+      return '<label class="pcg-fld"><span>' + (LBL[k] || k) + '</span>' + (MULTI[k] ? '<textarea data-k="' + k + '" rows="' + (k === 'heading' || k === 'content' ? 3 : 2) + '">' + v + '</textarea>' : '<input data-k="' + k + '" value="' + v + '">') + '</label>';
+    }).join('');
+  }
+  function setText(el, s) { el.innerHTML = esc(s).replace(/\n/g, '<br>'); }
+  function render() {
+    var t = tpl(S.tpl);
+    card.className = 'pcx-card t-' + t.id;
+    card.innerHTML = '<div class="pcx-body">' + t.html() + '</div><div class="pcx-ad"></div>';
+    Array.prototype.forEach.call(card.querySelectorAll('[data-f]'), function (el) { setText(el, val(el.getAttribute('data-f'))); });
+    apply();
+  }
+  function bgUrl(u) { return 'url("' + String(u).replace(/"/g, '%22') + '")'; }
+  function apply() {
+    card.style.setProperty('--a', S.accent); card.style.setProperty('--b', S.bg); card.style.setProperty('--t', S.text);
+    card.style.setProperty('--f', "'" + S.font + "'"); card.style.setProperty('--hs', S.hs);
+    card.classList.toggle('has-logo', !!S.logo); card.classList.toggle('has-ad', !!S.ad);
+    Array.prototype.forEach.call(card.querySelectorAll('.pcx-logo'), function (el) { el.style.backgroundImage = S.logo ? bgUrl(S.logo) : ''; });
+    var ad = card.querySelector('.pcx-ad'); if (ad) ad.style.backgroundImage = S.ad ? bgUrl(S.ad) : '';
+    var m = card.querySelector('[data-main]');
+    if (m) { m.style.backgroundImage = bgUrl(S.image || PH); m.style.backgroundSize = S.fit === 'fill' ? '100% 100%' : S.fit; m.style.transform = 'translate(' + S.x + 'px,' + S.y + 'px) scale(' + S.scale + ')'; }
+    syncControls(); fit();
+  }
+  function syncControls() {
+    [['pcg-scale', 'scale', function (v) { return Math.round(v * 100) + '%'; }], ['pcg-x', 'x', String], ['pcg-y', 'y', String], ['pcg-hs', 'hs', function (v) { return Math.round(v * 100) + '%'; }]].forEach(function (r) { var el = $(r[0]); el.value = S[r[1]]; el.nextElementSibling.textContent = r[2](S[r[1]]); });
+    Array.prototype.forEach.call(document.querySelectorAll('#pcg-fit [data-fit]'), function (b) { b.classList.toggle('on', b.getAttribute('data-fit') === S.fit); });
+    Array.prototype.forEach.call(document.querySelectorAll('#pcg [data-col]'), function (el) { el.value = S[el.getAttribute('data-col')]; });
+    ['image', 'logo', 'ad'].forEach(function (k) { var u = document.querySelector('#pcg [data-url="' + k + '"]'); if (document.activeElement !== u) u.value = /^data:/.test(S[k] || '') ? '' : (S[k] || ''); });
+  }
+  function fit() {
+    var st = $('pcg-stage'), w = st.clientWidth - 32, s = w / 1080; if (!(s > 0 && s < 5)) s = 0.5;
+    var box = $('pcg-scalebox'); box.style.transform = 'scale(' + s + ')'; box.parentNode.style.height = (1080 * s + 32) + 'px'; fit.s = s;
+  }
+  window.addEventListener('resize', fit);
+
+  /* ---------- events ---------- */
+  $('pcg-tpl').innerHTML = T.map(function (t, i) { return '<option value="' + t.id + '">' + (i + 1) + '. ' + t.name + '</option>'; }).join('');
+  function useTpl(id, keepColors) {
+    var t = tpl(id); S.tpl = t.id; $('pcg-tpl').value = t.id;
+    if (!keepColors) { S.accent = t.c[0]; S.bg = t.c[1]; S.text = t.c[2]; if (t.font) { S.font = t.font; ensureFont(S.font); fillFonts(); } }
+    fieldsUI(); render(); save();
+  }
+  $('pcg-tpl').onchange = function () { useTpl(this.value); };
+  $('pcg-prev').onclick = function () { var i = T.indexOf(tpl(S.tpl)); useTpl(T[(i - 1 + T.length) % T.length].id); };
+  $('pcg-next').onclick = function () { var i = T.indexOf(tpl(S.tpl)); useTpl(T[(i + 1) % T.length].id); };
+  $('pcg-fields').addEventListener('input', function (e) {
+    var k = e.target.getAttribute('data-k'); if (!k) return; S.v[k] = e.target.value;
+    Array.prototype.forEach.call(card.querySelectorAll('[data-f="' + k + '"]'), function (el) { setText(el, S.v[k]); }); save();
+  });
+  card.addEventListener('input', function (e) {
+    var el = e.target.closest('[data-f]'); if (!el) return; var k = el.getAttribute('data-f');
+    S.v[k] = el.innerText.replace(/\n$/, ''); var f = document.querySelector('#pcg-fields [data-k="' + k + '"]'); if (f) f.value = S.v[k]; save();
+  });
+  card.addEventListener('paste', function (e) { if (!e.target.closest('[data-f]')) return; e.preventDefault(); document.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text')); });
+  $('pcg-today').onclick = function () { S.v.date = bnDate(); fieldsUI(); render(); save(); };
+  [['pcg-scale', 'scale'], ['pcg-x', 'x'], ['pcg-y', 'y'], ['pcg-hs', 'hs']].forEach(function (r) { $(r[0]).oninput = function () { S[r[1]] = parseFloat(this.value); apply(); save(); }; });
+  $('pcg-fit').onclick = function (e) { var f = e.target.getAttribute('data-fit'); if (f) { S.fit = f; apply(); save(); } };
+  $('pcg-repos').onclick = function () { S.scale = 1; S.x = 0; S.y = 0; apply(); save(); };
+  Array.prototype.forEach.call(document.querySelectorAll('#pcg [data-col]'), function (el) { el.oninput = function () { S[el.getAttribute('data-col')] = el.value; apply(); save(); }; });
+
+  function setImg(k, url) { S[k] = url; if (k === 'image') { S.scale = 1; S.x = 0; S.y = 0; } apply(); save(); }
+  function readFile(file, k) { if (!file || !/^image\//.test(file.type)) return; var r = new FileReader(); r.onload = function () { setImg(k, r.result); }; r.readAsDataURL(file); }
+  Array.prototype.forEach.call(document.querySelectorAll('#pcg [data-img]'), function (inp) { inp.onchange = function () { readFile(inp.files[0], inp.getAttribute('data-img')); inp.value = ''; }; });
+  Array.prototype.forEach.call(document.querySelectorAll('#pcg [data-url]'), function (inp) { inp.onchange = function () { setImg(inp.getAttribute('data-url'), inp.value.trim()); }; });
+  Array.prototype.forEach.call(document.querySelectorAll('#pcg [data-clear]'), function (b) { b.onclick = function () { setImg(b.getAttribute('data-clear'), ''); }; });
+
+  /* drag main image + wheel zoom */
+  var drag = null;
+  card.addEventListener('pointerdown', function (e) {
+    if (!e.target.hasAttribute('data-main') && !(e.target.closest('.pcx-imgbox') && !e.target.closest('[data-f]'))) return;
+    drag = { x: e.clientX, y: e.clientY, sx: S.x, sy: S.y }; card.setPointerCapture(e.pointerId); e.preventDefault();
+  });
+  card.addEventListener('pointermove', function (e) { if (!drag) return; S.x = Math.round(drag.sx + (e.clientX - drag.x) / fit.s); S.y = Math.round(drag.sy + (e.clientY - drag.y) / fit.s); apply(); });
+  card.addEventListener('pointerup', function () { if (drag) { drag = null; save(); } });
+  card.addEventListener('wheel', function (e) { if (!e.target.closest('.pcx-imgbox') || e.target.closest('[data-f]')) return; e.preventDefault(); S.scale = Math.min(3, Math.max(0.3, S.scale - e.deltaY * 0.001)); apply(); save(); }, { passive: false });
+
+  /* drop & paste image */
+  root.addEventListener('dragover', function (e) { e.preventDefault(); root.classList.add('drag'); });
+  root.addEventListener('dragleave', function () { root.classList.remove('drag'); });
+  root.addEventListener('drop', function (e) { e.preventDefault(); root.classList.remove('drag'); readFile(e.dataTransfer.files[0], 'image'); });
+  document.addEventListener('paste', function (e) {
+    if (!document.body.contains(root) || e.target.closest && e.target.closest('[data-f],input,textarea')) return;
+    var it = Array.prototype.filter.call((e.clipboardData || {}).items || [], function (i) { return /^image\//.test(i.type); })[0];
+    if (it) readFile(it.getAsFile(), 'image');
+  });
+
+  /* theme */
+  function setTheme(t) { root.setAttribute('data-theme', t); $('pcg-theme').textContent = t === 'dark' ? '☀️' : '🌙'; try { localStorage.setItem('pcgTheme', t); } catch (e) {} }
+  var th; try { th = localStorage.getItem('pcgTheme'); } catch (e) {}
+  setTheme(th || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  $('pcg-theme').onclick = function () { setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); };
+
+  /* reset */
+  $('pcg-reset').onclick = function () {
+    if (!confirm('সব সেটিংস, লেখা ও ছবি মুছে শুরু থেকে করবেন?')) return;
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    S = Object.assign({}, BASE, { v: { date: bnDate() } }); useTpl('classic');
+  };
+
+  /* download */
+  function loadLib() { return window.html2canvas ? Promise.resolve() : new Promise(function (res, rej) { var s = document.createElement('script'); s.src = H2C; s.onload = res; s.onerror = function () { rej(new Error('html2canvas লোড হয়নি')); }; document.head.appendChild(s); }); }
+  $('pcg-dl').onclick = function () {
+    var btn = this, q = $('pcg-q').value, old = btn.textContent; btn.disabled = true; btn.textContent = '⏳ তৈরি হচ্ছে…';
+    var holder = document.createElement('div'); holder.style.cssText = 'position:fixed;left:-30000px;top:0;width:1080px;height:1080px;overflow:hidden;z-index:-1';
+    var clone = card.cloneNode(true); clone.removeAttribute('id');
+    Array.prototype.forEach.call(clone.querySelectorAll('[contenteditable]'), function (el) { el.removeAttribute('contenteditable'); });
+    holder.appendChild(clone); document.body.appendChild(holder);
+    loadLib().then(function () { return document.fonts ? document.fonts.ready : null; }).then(function () {
+      return window.html2canvas(clone, { scale: q === '2' ? 2 : 1, width: 1080, height: 1080, useCORS: true, backgroundColor: q === 'j' ? S.bg : null, logging: false });
+    }).then(function (c) {
+      var type = q === 'j' ? 'image/jpeg' : 'image/png';
+      c.toBlob(function (b) {
+        var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'photocard-' + S.tpl + '-' + Date.now() + (q === 'j' ? '.jpg' : '.png'); document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+      }, type, 0.92);
+    }).catch(function (e) { alert('ডাউনলোড করা যায়নি: ' + e.message + '\nলিংক দিয়ে দেওয়া ছবি অনেক সময় আটকে যায় — ছবিটি ডাউনলোড করে "আপলোড" দিয়ে দিন।'); })
+      .then(function () { holder.remove(); btn.disabled = false; btn.textContent = old; });
+  };
+
+  /* init */
+  ensureFont(S.font); ['Hind Siliguri', 'Noto Serif Bengali'].forEach(ensureFont); fillFonts();
+  useTpl(S.tpl, true);
+  setTimeout(fit, 150);
+})();
+</script>
+
+</div></article></div></body></html>

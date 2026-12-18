@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pro Tools BD</string>
+    <string name="offline_bar">📴 অফলাইন মোড — নেট ছাড়াই চলে এমন টুলস দেখানো হচ্ছে</string>
+    <string name="lost_bar">📴 ইন্টারনেট নেই — অফলাইন টুলস দেখতে এখানে চাপুন</string>
+    <string name="channel_name">আপডেট ও নোটিফিকেশন</string>
+</resources>
