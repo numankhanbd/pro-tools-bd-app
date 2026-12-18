@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "556705746713",
+    "firebase_url": "https://pro-tools-bd-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "pro-tools-bd",
+    "storage_bucket": "pro-tools-bd.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:556705746713:android:d3a278513bcf343eacbf88",
+        "android_client_info": {
+          "package_name": "bd.pro.tools"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDUiPA3NAlKxLk4MbNzE5xrUyFw5wM_FJE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
